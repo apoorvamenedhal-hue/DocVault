@@ -12,7 +12,7 @@ const [versions, setVersions] = useState<any[]>([]);
     try {
       const token = localStorage.getItem("token");
 
-      const res = await fetch("http://localhost:5000/api/documents", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/documents`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -45,7 +45,7 @@ const [versions, setVersions] = useState<any[]>([]);
     const token = localStorage.getItem("token");
 
     const res = await fetch(
-      `http://localhost:5000/api/documents/${id}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/api/documents/${id}`,
       {
         method: "DELETE",
         headers: {
@@ -77,7 +77,7 @@ const [versions, setVersions] = useState<any[]>([]);
     const token = localStorage.getItem("token");
 
     const res = await fetch(
-      `http://localhost:5000/api/documents/${doc.id}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/api/documents/${doc.id}`,
       {
         method: "PUT",
         headers: {
@@ -115,7 +115,7 @@ const [versions, setVersions] = useState<any[]>([]);
 
     const token = localStorage.getItem("token");
 
-    const res = await fetch("http://localhost:5000/api/share", {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/share`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -150,7 +150,7 @@ const [versions, setVersions] = useState<any[]>([]);
     const token = localStorage.getItem("token");
 
     const res = await fetch(
-      `http://localhost:5000/api/versions/${documentId}`,
+      `${process.env.NEXT_PUBLIC_API_URL}/api/versions/${documentId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -250,7 +250,7 @@ const [versions, setVersions] = useState<any[]>([]);
               <div className="grid grid-cols-3 gap-2 mt-6">
 
                 <a
-                  href={`http://localhost:5000${doc.fileUrl}`}
+                  href={`${process.env.NEXT_PUBLIC_API_URL}${doc.fileUrl}`}
                   target="_blank"
                   className="bg-blue-600 text-white py-2 rounded-lg text-center hover:bg-blue-700"
                 >

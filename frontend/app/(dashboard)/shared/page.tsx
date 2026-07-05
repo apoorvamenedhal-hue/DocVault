@@ -12,7 +12,7 @@ export default function SharedPage() {
   async function loadShared() {
     const token = localStorage.getItem("token");
 
-    const res = await fetch("http://localhost:5000/api/shared", {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/shared`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -59,7 +59,7 @@ export default function SharedPage() {
               </p>
 
               <a
-                href={`http://localhost:5000${item.document.fileUrl}`}
+                href={`${process.env.NEXT_PUBLIC_API_URL}${item.document.fileUrl}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded-lg"

@@ -11,7 +11,7 @@ export default function AdminPage() {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await fetch("http://localhost:5000/api/users", {
+      const res = await fetch (`${process.env.NEXT_PUBLIC_API_URL}/api/users`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -39,7 +39,7 @@ export default function AdminPage() {
   async function updateRole(id: string, role: string) {
     const token = localStorage.getItem("token");
 
-    const res = await fetch(`http://localhost:5000/api/users/${id}`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users/${id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -63,7 +63,7 @@ export default function AdminPage() {
 
     const token = localStorage.getItem("token");
 
-    const res = await fetch(`http://localhost:5000/api/users/${id}`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/documents`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${token}`,

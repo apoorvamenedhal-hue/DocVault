@@ -1,4 +1,4 @@
-const API = "http://localhost:5000";
+const API = process.env.NEXT_PUBLIC_API_URL;
 
 export async function login(data: any) {
   const res = await fetch(`${API}/api/auth/login`, {

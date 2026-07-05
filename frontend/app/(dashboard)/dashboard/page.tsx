@@ -16,7 +16,7 @@ export default function DashboardPage() {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await fetch("http://localhost:5000/api/dashboard", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/dashboard`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
