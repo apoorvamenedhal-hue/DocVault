@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum Permission {
+  VIEW
+  EDIT
+}
+
+model User {
+  id       String @id @default(cuid())
+  name     String
+  email    String @unique
+  password String
+  role     Role   @default(VIEWER)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  documents       Document[]
+  sharedDocuments SharedDocument[]
+  auditLogs       AuditLog[]
+}
+
+model Document {
+  id          String  @id @default(cuid())
+  title       String
+  description String?
+  fileName    String
+  fileUrl     String
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sharedWith SharedDocument[]
+  versions   DocumentVersion[]
+  auditLogs  AuditLog[]
+}
+
+model SharedDocument {
+  id String @id @default(cuid())
+
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id])
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  permission Permission
+
+  createdAt DateTime @default(now())
+}
+
+model DocumentVersion {
+  id String @id @default(cuid())
+
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id])
+
+  title       String
+  description String?
+  fileName    String
+  fileUrl     String
+
+  version Int
+
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id String @id @default(cuid())
+
+  action String
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  documentId String?
+  document   Document? @relation(fields: [documentId], references: [id])
+
+  createdAt DateTime @default(now())
+}
